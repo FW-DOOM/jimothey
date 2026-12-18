@@ -1,0 +1,34 @@
+name: Outpost game feedback
+description: Suggest an improvement or report a problem in the game.
+title: "[Outpost] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report will be public.** Leave out real names, school details, passwords, room codes and private messages. Crop any screenshots to show only the game. Submitting creates a GitHub issue, not a private chat.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the game?
+      options:
+        - Vehicles and weapons
+        - Maps and graphics
+        - Multiplayer
+        - Leaderboards
+        - Hangar and menus
+        - Jimothey or Dead Air
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened or what would you like changed?
+      placeholder: Tell us what you were playing, what you tried and what you expected. A short idea is fine too.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra details or a screenshot (optional)
+      placeholder: Map, vehicle, game version or steps to repeat the problem.
