@@ -4506,13 +4506,22 @@ function decodeBoard(events){
   return e.kind==='Rare surge'&&e.starts>=1797709733039&&shopKinds[slot]?{...e,kind:shopKinds[slot]}:e
  })
 }
-let busy=false
+let busy=false,connected=false
 async function broadcasts(){
- if(busy||document.hidden)return
+ if(busy||!connected)return
  busy=true
  try{const r=await fetch('outpost-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'broadcast'}),signal:AbortSignal.timeout(6500)})
  if(r.ok){const x=await r.json();liveEvents=decodeBoard(x.events);clockShift=x.now-Date.now();paintEvents()}}
  catch{}finally{busy=false}
 }
-fetch('outpost-status').then(async r=>{if(r.ok&&await r.text()==='outpost'){broadcasts();setInterval(broadcasts,2000)}}).catch(()=>{})
+async function link(){
+  if(location.hostname.endsWith('.github.io'))return
+  try{
+   const r=await fetch('outpost-status',{cache:'no-store',signal:AbortSignal.timeout(6000)})
+   if(r.ok&&await r.text()==='outpost'){connected=true;broadcasts();setInterval(broadcasts,1000);return}
+   if(r.status===404)return
+  }catch{}
+  setTimeout(link,3500)
+}
+window.addEventListener('online',broadcasts);window.addEventListener('focus',broadcasts);link()
 })()</script></html>
