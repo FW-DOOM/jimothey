@@ -4449,7 +4449,7 @@ function paintEvents(){
  const key=active.map(e=>e.id).join(',')+':'+sandbox
  if(key!==cards){
   cards=key;clocks.replaceChildren()
-  const heading=add(clocks,'strong',sandbox?'CAREER ONLY':'★ ADMIN EVENT')
+  const heading=add(clocks,'strong',sandbox?'CAREER ONLY':'★ LIVE EVENT')
   add(heading,'span','LIVE  /  '+active[0].host.toUpperCase())
   for(const e of active){
    const [color,title,detail]=eventStyles[e.kind],card=add(clocks,'div')
@@ -4485,7 +4485,7 @@ function paintEvents(){
   spark.style.cssText='--angle:'+i*10+'deg;--reach:'+(27+i%5*6)+'vmax;animation-delay:'+i%6*.08+'s'
  }
  const plate=add(signal,'div');plate.className='signalPlate'
- add(plate,'strong','◆   ADMIN EVENT   /   LIVE   ◆')
+ add(plate,'strong','◆   SERVER EVENT   /   LIVE   ◆')
  for(const e of shown){
   const [ink,title,detail]=eventStyles[e.kind]
   add(plate,'b',e.host+' activated '+e.kind).style.color=ink
