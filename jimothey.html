@@ -4506,16 +4506,47 @@ function decodeBoard(events){
   return e.kind==='Rare surge'&&e.starts>=1797709733039&&shopKinds[slot]?{...e,kind:shopKinds[slot]}:e
  })
 }
+const githubGame=location.origin==='https://fw-doom.github.io'&&location.pathname.startsWith('/jimothey/')
+let endpoint='',finding=null,failedUntil=0
+const bytes64=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
+async function findGame(){
+ if(endpoint)return endpoint
+ if(finding)return finding
+ if(Date.now()<failedUntil)throw Error('Host unavailable. Retrying automatically.')
+ finding=(async()=>{
+  const r=await fetch('https://raw.githubusercontent.com/FW-DOOM/jimothey/live-host/connection.json?t='+Math.floor(Date.now()/15000),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6500)})
+  if(!r.ok)throw Error('Game host offline.')
+  const {address,key}=await r.json()
+  if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(address))throw Error('Invalid host address.')
+  const publicKey=await crypto.subtle.importKey('spki',bytes64(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
+  const nonce=Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('')
+  const url=address+'/pages/verify/'+nonce
+  const proof=await fetch(url,{signal:AbortSignal.timeout(6500),redirect:'error',credentials:'omit',cache:'no-store'})
+  if(!proof.ok||!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},publicKey,bytes64((await proof.json()).signature),new TextEncoder().encode(url)))throw Error('Host identity could not be confirmed.')
+  endpoint=address
+  return address
+ })()
+ try{return await finding}catch(e){failedUntil=Date.now()+8000;throw e}finally{finding=null}
+}
+async function pagesFetch(path,options={}){
+ const address=await findGame()
+ try{
+  const r=await fetch(address+'/pages/'+path,{cache:'no-store',signal:AbortSignal.timeout(8000),...options,redirect:'error',credentials:path==='events'?'omit':'include'})
+  if(r.status>=500||r.status===404)throw Error('Server unavailable.')
+  return r
+ }catch(e){if(endpoint===address)endpoint='';throw e}
+}
+
 let busy=false,connected=false
 async function broadcasts(){
  if(busy||!connected)return
  busy=true
- try{const r=await fetch('outpost-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'broadcast'}),signal:AbortSignal.timeout(6500)})
+ try{const r=githubGame?await pagesFetch('events'):await fetch('outpost-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'broadcast'}),signal:AbortSignal.timeout(6500)})
  if(r.ok){const x=await r.json();liveEvents=decodeBoard(x.events);clockShift=x.now-Date.now();paintEvents()}}
  catch{}finally{busy=false}
 }
 async function link(){
-  if(location.hostname.endsWith('.github.io'))return
+  if(githubGame){connected=true;broadcasts();setInterval(broadcasts,1000);return}
   try{
    const r=await fetch('outpost-status',{cache:'no-store',signal:AbortSignal.timeout(6000)})
    if(r.ok&&await r.text()==='outpost'){connected=true;broadcasts();setInterval(broadcasts,1000);return}
