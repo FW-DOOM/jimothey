@@ -20,3 +20,15 @@ sci-fi-sounds_impactMetal_000.ogg
 sci-fi-sounds_laserLarge_000.ogg
 sci-fi-sounds_lowFrequency_explosion_000.ogg
 sci-fi-sounds_thrusterFire_000.ogg
+Additional original synthesized WAV effects for Outpost 3.9.4
+cannon.wav
+capacitor.wav
+detonation.wav
+ignition.wav
+launch.wav
+rifle.wav
+rotor.wav
+rupture.wav
+tread0.wav
+tread1.wav
+tread2.wav
