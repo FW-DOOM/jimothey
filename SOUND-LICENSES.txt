@@ -1,0 +1,22 @@
+Sound effects by Kenney, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/sci-fi-sounds
+Distributed via https://github.com/Mcamento8/open-game-sfx-index
+Embedded Ogg clips, layered and pitch adjusted in the browser.
+impact-sounds_footstep_concrete_000.ogg
+impact-sounds_impactMetal_heavy_000.ogg
+impact-sounds_impactMetal_light_000.ogg
+impact-sounds_impactPlate_heavy_000.ogg
+impact-sounds_impactPunch_heavy_000.ogg
+interface-sounds_click_001.ogg
+interface-sounds_confirmation_001.ogg
+sci-fi-sounds_doorClose_000.ogg
+sci-fi-sounds_doorOpen_000.ogg
+sci-fi-sounds_explosionCrunch_000.ogg
+sci-fi-sounds_forceField_000.ogg
+sci-fi-sounds_impactMetal_000.ogg
+sci-fi-sounds_laserLarge_000.ogg
+sci-fi-sounds_lowFrequency_explosion_000.ogg
+sci-fi-sounds_thrusterFire_000.ogg
